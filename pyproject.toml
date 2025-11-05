@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=62", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cfdem-vtk"
+version = "0.1.0"
+description = "Wall-focused VTK analysis for MFIX CFD-DEM outputs: VTU/VTP reading, wall extraction, heat flux metrics, temporal/overall averages, CSVs and plots"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Remi Akinwonmi" }
+]
+license = { text = "MIT" }
+keywords = ["VTK", "MFIX", "CFD-DEM", "simulation", "analysis", "VTU", "VTP"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "numpy>=1.22",
+  "pandas>=1.4",
+  "matplotlib>=3.6",
+  "vtk>=9.2",
+]
+
+[project.optional-dependencies]
+viz = ["seaborn>=0.12"]
+
+[project.urls]
+Homepage = "https://github.com/your-user/cfdem-vtk"
+
+[project.scripts]
+cfdem-vtk = "cfdem_vtk.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["cfdem_vtk*"]
+exclude = ["tests*"]
